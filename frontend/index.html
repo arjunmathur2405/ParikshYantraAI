@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduCheck AI — Login</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <h1>🎓 EduCheck AI</h1>
+        <p>AI-powered answer sheet evaluation</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input id="email" type="email" class="form-input" placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input id="password" type="password" class="form-input" placeholder="••••••••" />
+      </div>
+
+      <button id="login-btn" class="btn btn-primary btn-full mt-2">Login</button>
+
+      <p class="auth-footer mt-2">
+        Don't have an account? <a href="/signup.html">Sign up</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="/js/utils.js"></script>
+  <script>
+    redirectIfLoggedIn();
+
+    document.getElementById('login-btn').addEventListener('click', async () => {
+      const email    = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      if (!email || !password) return showToast('Fill all fields', 'error');
+
+      const btn = document.getElementById('login-btn');
+      btn.textContent = 'Logging in…';
+      btn.disabled    = true;
+
+      try {
+        const data = await apiFetch('/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ email, password })
+        });
+        setAuth(data.token, data.user);
+        window.location.href = '/dashboard.html';
+      } catch (e) {
+        showToast(e.message, 'error');
+        btn.textContent = 'Login';
+        btn.disabled    = false;
+      }
+    });
+
+    // Enter key
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('login-btn').click();
+    });
+  </script>
+</body>
+</html>

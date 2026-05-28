@@ -1,0 +1,186 @@
+{
+  "subject": "english",
+  "max_marks": 5,
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is a noun? Give examples.",
+      "ideal_answer": "A noun is a word that names a person, place, thing, or idea. Nouns can be proper nouns like London or common nouns like city. Examples: teacher, school, happiness, dog.",
+      "sample_answers": [
+        {"answer": "A noun is a word that names a person, place, thing, or idea. Proper nouns name specific things like London. Common nouns are general like city or dog.", "marks": 5},
+        {"answer": "Noun is a word that names a person, place or thing. Example: teacher, school, dog.", "marks": 4},
+        {"answer": "Noun is a naming word. Examples are dog, city, person.", "marks": 3},
+        {"answer": "Noun is a type of word in English", "marks": 1},
+        {"answer": "Noun is a word", "marks": 0}
+      ]
+    },
+    {
+      "id": 2,
+      "question": "What is the difference between active and passive voice?",
+      "ideal_answer": "In active voice, the subject performs the action. In passive voice, the subject receives the action. Active: The dog bit the man. Passive: The man was bitten by the dog. Passive voice is formed with be + past participle.",
+      "sample_answers": [
+        {"answer": "In active voice the subject does the action. In passive voice the subject receives the action. Active: cat ate fish. Passive: fish was eaten by cat. Passive uses be + past participle.", "marks": 5},
+        {"answer": "Active voice: subject does action. Passive voice: subject receives action. Example: The ball was kicked by John.", "marks": 4},
+        {"answer": "In active voice subject acts, in passive voice subject receives action", "marks": 3},
+        {"answer": "Active and passive voice are types of sentences", "marks": 1},
+        {"answer": "I don't know the difference", "marks": 0}
+      ]
+    },
+    {
+      "id": 3,
+      "question": "Explain direct and indirect speech with examples.",
+      "ideal_answer": "Direct speech quotes the exact words spoken using quotation marks. Indirect speech reports what was said without quotation marks and changes tense, pronouns, and time expressions. Direct: She said, I am happy. Indirect: She said that she was happy.",
+      "sample_answers": [
+        {"answer": "Direct speech uses exact words with quotes like She said, I am happy. Indirect speech reports what was said without quotes, changing tense and pronouns: She said she was happy.", "marks": 5},
+        {"answer": "Direct speech uses quotation marks for exact words. Indirect speech reports the meaning with tense changes.", "marks": 4},
+        {"answer": "Direct speech quotes exactly, indirect speech reports what was said", "marks": 3},
+        {"answer": "Direct and indirect speech are ways of reporting speech", "marks": 1},
+        {"answer": "Speech is direct or indirect", "marks": 0}
+      ]
+    },
+    {
+      "id": 4,
+      "question": "What are the parts of speech in English?",
+      "ideal_answer": "The eight parts of speech are noun, pronoun, verb, adjective, adverb, preposition, conjunction, and interjection. Each plays a different role in a sentence. Nouns name things, verbs show action, adjectives describe nouns, and adverbs modify verbs.",
+      "sample_answers": [
+        {"answer": "Eight parts of speech: noun, pronoun, verb, adjective, adverb, preposition, conjunction, interjection. Nouns name things, verbs show action, adjectives describe nouns, adverbs modify verbs.", "marks": 5},
+        {"answer": "Parts of speech are noun, pronoun, verb, adjective, adverb, preposition, conjunction, interjection.", "marks": 4},
+        {"answer": "Parts of speech include noun, verb, adjective, adverb and others", "marks": 3},
+        {"answer": "Parts of speech are noun, verb, adjective", "marks": 1},
+        {"answer": "Parts of speech are words in English", "marks": 0}
+      ]
+    },
+    {
+      "id": 5,
+      "question": "What is the difference between an adjective and an adverb?",
+      "ideal_answer": "An adjective modifies a noun or pronoun, describing its quality, size, or number. An adverb modifies a verb, adjective, or another adverb, describing how, when, where, or to what extent. Example: She is a fast runner (adjective). She runs fast (adverb).",
+      "sample_answers": [
+        {"answer": "Adjective modifies a noun describing its quality like beautiful flower. Adverb modifies a verb describing how action is done like runs quickly. She is fast = adjective, she runs fast = adverb.", "marks": 5},
+        {"answer": "Adjective describes a noun. Adverb describes a verb. Example: quick is adjective, quickly is adverb.", "marks": 4},
+        {"answer": "Adjective describes noun, adverb describes verb", "marks": 3},
+        {"answer": "Adjective and adverb are describing words", "marks": 1},
+        {"answer": "Both are modifiers", "marks": 0}
+      ]
+    },
+    {
+      "id": 6,
+      "question": "What are verb tenses? Name the main tenses.",
+      "ideal_answer": "Verb tenses indicate the time of an action. The three main tenses are past, present, and future. Each has four forms: simple, continuous, perfect, and perfect continuous. Example: I eat (present simple), I was eating (past continuous).",
+      "sample_answers": [
+        {"answer": "Verb tenses show time of action. Three main tenses: past, present, future. Each has simple, continuous, perfect, perfect continuous forms. Example: I eat, I am eating, I have eaten.", "marks": 5},
+        {"answer": "Tenses show time of action. Main tenses are past, present, future with simple and continuous forms.", "marks": 4},
+        {"answer": "Tenses are past, present and future showing when action happens", "marks": 3},
+        {"answer": "Tenses show time in sentences", "marks": 1},
+        {"answer": "Tenses are used in English", "marks": 0}
+      ]
+    },
+    {
+      "id": 7,
+      "question": "What is an idiom? Give two examples.",
+      "ideal_answer": "An idiom is a phrase or expression whose meaning cannot be understood from the individual words. The meaning is figurative, not literal. Examples: Bite the bullet means to endure a painful situation. Spill the beans means to reveal a secret.",
+      "sample_answers": [
+        {"answer": "An idiom is an expression with figurative meaning different from literal word meanings. Example: bite the bullet means endure pain. Spill the beans means reveal a secret.", "marks": 5},
+        {"answer": "Idiom is a phrase with figurative meaning. Example: break a leg means good luck.", "marks": 4},
+        {"answer": "Idiom is an expression that does not mean what words literally say", "marks": 3},
+        {"answer": "Idiom is a phrase in English", "marks": 1},
+        {"answer": "Idiom is a type of expression", "marks": 0}
+      ]
+    },
+    {
+      "id": 8,
+      "question": "What is a simile and a metaphor? Give examples.",
+      "ideal_answer": "A simile compares two things using like or as. A metaphor compares two things by saying one thing is another, without using like or as. Simile: She is as brave as a lion. Metaphor: She is a lion in battle.",
+      "sample_answers": [
+        {"answer": "Simile compares using like or as: brave as a lion. Metaphor says one thing is another without like or as: she is a lion. Both are figures of speech for comparison.", "marks": 5},
+        {"answer": "Simile uses like or as for comparison. Metaphor directly equates two things. Example: life is a journey is metaphor.", "marks": 4},
+        {"answer": "Simile uses like or as, metaphor compares directly without them", "marks": 3},
+        {"answer": "Simile and metaphor are figures of speech for comparison", "marks": 1},
+        {"answer": "Simile and metaphor compare things", "marks": 0}
+      ]
+    },
+    {
+      "id": 9,
+      "question": "What is a conjunction? Give examples.",
+      "ideal_answer": "A conjunction is a word that connects words, phrases, or clauses. Coordinating conjunctions connect equal elements: for, and, nor, but, or, yet, so (FANBOYS). Subordinating conjunctions connect a main clause with a dependent clause: because, although, since, while.",
+      "sample_answers": [
+        {"answer": "Conjunction connects words or clauses. Coordinating conjunctions are for, and, nor, but, or, yet, so (FANBOYS). Subordinating conjunctions like because and although connect dependent clauses.", "marks": 5},
+        {"answer": "Conjunction is a connecting word. Examples: and, but, or, because, although.", "marks": 4},
+        {"answer": "Conjunction connects words and sentences together", "marks": 3},
+        {"answer": "Conjunction is a part of speech that connects", "marks": 1},
+        {"answer": "Conjunction connects things in English", "marks": 0}
+      ]
+    },
+    {
+      "id": 10,
+      "question": "How do you write a formal letter?",
+      "ideal_answer": "A formal letter includes: sender's address and date at top right, recipient's address on left, formal salutation like Dear Sir or Madam, clear subject line, body with introduction, main content and conclusion, formal closing like Yours faithfully, and signature.",
+      "sample_answers": [
+        {"answer": "Formal letter has sender address and date at top, recipient address, Dear Sir/Madam salutation, subject line, introduction, main body, conclusion, Yours faithfully closing, and signature.", "marks": 5},
+        {"answer": "Formal letter includes addresses, date, salutation, subject, body, closing and signature.", "marks": 4},
+        {"answer": "Formal letter has address, greeting, body and closing with signature", "marks": 3},
+        {"answer": "Formal letter is a professional letter format", "marks": 1},
+        {"answer": "Formal letter has introduction and body", "marks": 0}
+      ]
+    },
+    {
+      "id": 11,
+      "question": "What is a pronoun? Give examples.",
+      "ideal_answer": "A pronoun is a word that replaces a noun to avoid repetition. Types include personal pronouns like I, he, she, they, subject pronouns, object pronouns, and possessive pronouns like my, his, their. Example: Instead of saying John went to John's house, we say He went to his house.",
+      "sample_answers": [
+        {"answer": "Pronoun replaces a noun to avoid repetition. Types: personal (I, he, she), possessive (my, his, her), object (me, him, her). Example: He went to his house instead of repeating John.", "marks": 5},
+        {"answer": "Pronoun replaces a noun. Examples: I, he, she, they, me, his, her.", "marks": 4},
+        {"answer": "Pronoun is used instead of a noun to avoid repetition", "marks": 3},
+        {"answer": "Pronoun replaces noun in sentence", "marks": 1},
+        {"answer": "Pronoun is a word in English grammar", "marks": 0}
+      ]
+    },
+    {
+      "id": 12,
+      "question": "What is the structure of a paragraph?",
+      "ideal_answer": "A good paragraph has three parts: a topic sentence that introduces the main idea, supporting sentences that develop the idea with details and examples, and a concluding sentence that wraps up the paragraph. All sentences should relate to one main idea.",
+      "sample_answers": [
+        {"answer": "A paragraph has topic sentence stating the main idea, supporting sentences with details and examples, and a concluding sentence. All sentences must relate to one central idea.", "marks": 5},
+        {"answer": "Paragraph has topic sentence, body sentences with details, and concluding sentence.", "marks": 4},
+        {"answer": "Paragraph has introduction, body and conclusion sentences", "marks": 3},
+        {"answer": "Paragraph has sentences about one topic", "marks": 1},
+        {"answer": "Paragraph is a group of sentences", "marks": 0}
+      ]
+    },
+    {
+      "id": 13,
+      "question": "What are synonyms and antonyms?",
+      "ideal_answer": "Synonyms are words with similar meanings. Example: happy and joyful are synonyms. Antonyms are words with opposite meanings. Example: hot and cold are antonyms. Using synonyms improves writing by avoiding repetition.",
+      "sample_answers": [
+        {"answer": "Synonyms have similar meanings like happy and joyful. Antonyms have opposite meanings like hot and cold. Using synonyms improves writing and avoids repetition.", "marks": 5},
+        {"answer": "Synonyms are words with same meaning. Antonyms are words with opposite meaning. Example: big-large are synonyms, big-small are antonyms.", "marks": 4},
+        {"answer": "Synonyms are similar words, antonyms are opposite words", "marks": 3},
+        {"answer": "Synonyms and antonyms are types of words", "marks": 1},
+        {"answer": "They are vocabulary words", "marks": 0}
+      ]
+    },
+    {
+      "id": 14,
+      "question": "What is punctuation and why is it important?",
+      "ideal_answer": "Punctuation marks are symbols used in writing to separate sentences, clarify meaning, and indicate pauses. Common marks include period, comma, question mark, exclamation mark, colon, and semicolon. Correct punctuation makes writing clear and avoids misunderstandings.",
+      "sample_answers": [
+        {"answer": "Punctuation are symbols like period, comma, question mark used to separate sentences and clarify meaning. Correct punctuation prevents misunderstandings and makes writing clear.", "marks": 5},
+        {"answer": "Punctuation marks like period, comma, question mark help structure sentences and show pauses.", "marks": 4},
+        {"answer": "Punctuation marks are used to make sentences clear and organized", "marks": 3},
+        {"answer": "Punctuation is important for writing", "marks": 1},
+        {"answer": "Punctuation is used in English", "marks": 0}
+      ]
+    },
+    {
+      "id": 15,
+      "question": "What is a preposition? Give examples.",
+      "ideal_answer": "A preposition is a word that shows the relationship between a noun or pronoun and other words in a sentence. It often shows position, direction, or time. Examples: in, on, at, under, beside, between, after, before. Example sentence: The book is on the table.",
+      "sample_answers": [
+        {"answer": "Preposition shows relationship between noun and other words, often showing position, direction, or time. Examples: in, on, at, under, after, before. The cat is under the table.", "marks": 5},
+        {"answer": "Preposition shows position or direction. Examples: in, on, at, under, beside.", "marks": 4},
+        {"answer": "Preposition shows relationship and position like in, on, at", "marks": 3},
+        {"answer": "Preposition is a word showing position", "marks": 1},
+        {"answer": "Preposition is a part of speech", "marks": 0}
+      ]
+    }
+  ]
+}

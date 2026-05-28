@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduCheck AI — History</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a class="nav-logo" href="/dashboard.html"><span>🎓</span> EduCheck AI</a>
+    <div class="nav-spacer"></div>
+    <a href="/check.html" class="nav-btn">+ New Check</a>
+    <a href="/profile.html" id="nav-avatar" class="nav-avatar">U</a>
+    <button class="nav-btn" onclick="logout()">Logout</button>
+  </nav>
+
+  <div class="container">
+    <div class="flex-between" style="margin-bottom:1.5rem;">
+      <h2 class="page-title" style="margin:0;">Submission History</h2>
+      <a href="/check.html" class="btn btn-primary">+ New Check</a>
+    </div>
+
+    <div class="card">
+      <div id="history-body"><div class="spinner"></div></div>
+    </div>
+  </div>
+
+  <script src="/js/utils.js"></script>
+  <script>
+    requireAuth();
+    initNavbar();
+
+    async function loadHistory() {
+      try {
+        const subs = await apiFetch('/history/all');
+        const wrap = document.getElementById('history-body');
+
+        if (!subs.length) {
+          wrap.innerHTML = '<p class="text-muted text-center" style="padding:2rem 0;">No submissions yet. <a href="/check.html">Check your first answer sheet →</a></p>';
+          return;
+        }
+
+        const rows = subs.map(s => {
+          const r     = s.result;
+          const grade = r ? `<span class="grade grade-${r.grade}">${r.grade}</span>` : '<span class="tag tag-gray">Pending</span>';
+          const score = r ? `${r.marks_obtained} / ${r.max_marks}` : '—';
+          const pct   = r ? Math.round(r.final_score * 100) + '%' : '—';
+          return `
+            <tr>
+              <td style="text-transform:capitalize; font-weight:500;">${s.subject}</td>
+              <td>${fmtDate(s.submitted_at)}</td>
+              <td>${score}</td>
+              <td>${pct}</td>
+              <td>${grade}</td>
+              <td>
+                <a href="/result.html?id=${s.id}" class="btn btn-outline" style="padding:.3rem .8rem; font-size:.82rem;">View</a>
+              </td>
+            </tr>`;
+        }).join('');
+
+        wrap.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Subject</th><th>Date</th><th>Marks</th><th>Score</th><th>Grade</th><th></th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>`;
+      } catch (e) {
+        document.getElementById('history-body').innerHTML = `<p class="text-muted">${e.message}</p>`;
+      }
+    }
+
+    loadHistory();
+  </script>
+</body>
+</html>

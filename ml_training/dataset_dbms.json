@@ -1,0 +1,186 @@
+{
+  "subject": "dbms",
+  "max_marks": 5,
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is a primary key?",
+      "ideal_answer": "A primary key is a unique identifier for each record in a database table. It cannot contain NULL values and each table can have only one primary key. It ensures entity integrity in the database.",
+      "sample_answers": [
+        {"answer": "Primary key uniquely identifies each row in a table and cannot be null. It ensures entity integrity.", "marks": 5},
+        {"answer": "Primary key is a unique identifier for records in a table. It cannot be null.", "marks": 4},
+        {"answer": "Primary key is used to identify records in a database table uniquely", "marks": 3},
+        {"answer": "Primary key is a key in database", "marks": 1},
+        {"answer": "I don't know what primary key is", "marks": 0}
+      ]
+    },
+    {
+      "id": 2,
+      "question": "What is a foreign key?",
+      "ideal_answer": "A foreign key is a field in one table that refers to the primary key of another table. It creates a link between two tables and maintains referential integrity. It can contain NULL values and duplicate values.",
+      "sample_answers": [
+        {"answer": "Foreign key is a field that references the primary key of another table. It maintains referential integrity and links two tables together.", "marks": 5},
+        {"answer": "Foreign key refers to primary key of another table and maintains referential integrity.", "marks": 4},
+        {"answer": "Foreign key is used to link two tables in database", "marks": 3},
+        {"answer": "Foreign key is a key used in tables", "marks": 1},
+        {"answer": "I don't know", "marks": 0}
+      ]
+    },
+    {
+      "id": 3,
+      "question": "What is normalization in DBMS?",
+      "ideal_answer": "Normalization is the process of organizing a database to reduce redundancy and improve data integrity. It involves dividing large tables into smaller ones and defining relationships. Normal forms include 1NF, 2NF, and 3NF.",
+      "sample_answers": [
+        {"answer": "Normalization is organizing a database to reduce data redundancy and improve integrity. It divides tables into smaller related tables. Includes 1NF, 2NF, 3NF.", "marks": 5},
+        {"answer": "Normalization reduces redundancy in database by organizing tables properly.", "marks": 4},
+        {"answer": "Normalization is a process to reduce redundancy in database", "marks": 3},
+        {"answer": "Normalization means making database normal", "marks": 1},
+        {"answer": "Not sure about normalization", "marks": 0}
+      ]
+    },
+    {
+      "id": 4,
+      "question": "What is 3NF (Third Normal Form)?",
+      "ideal_answer": "A table is in Third Normal Form if it is in 2NF and no non-prime attribute is transitively dependent on the primary key. In other words, every non-key attribute must depend only on the primary key and nothing else.",
+      "sample_answers": [
+        {"answer": "3NF means the table is in 2NF and no non-key attribute is transitively dependent on the primary key. Every attribute depends directly on the primary key only.", "marks": 5},
+        {"answer": "3NF removes transitive dependencies. Table must be in 2NF first.", "marks": 4},
+        {"answer": "3NF is third normal form which removes transitive dependency", "marks": 3},
+        {"answer": "3NF is a type of normal form in database", "marks": 1},
+        {"answer": "I don't know 3NF", "marks": 0}
+      ]
+    },
+    {
+      "id": 5,
+      "question": "What are ACID properties in DBMS?",
+      "ideal_answer": "ACID stands for Atomicity, Consistency, Isolation, and Durability. Atomicity means all operations in a transaction complete or none do. Consistency ensures database stays in valid state. Isolation means transactions execute independently. Durability means committed data persists even after failure.",
+      "sample_answers": [
+        {"answer": "ACID stands for Atomicity, Consistency, Isolation, Durability. Atomicity means all or nothing. Consistency keeps database valid. Isolation keeps transactions independent. Durability ensures data persists after commit.", "marks": 5},
+        {"answer": "ACID means Atomicity, Consistency, Isolation, Durability. These ensure reliable database transactions.", "marks": 4},
+        {"answer": "ACID properties ensure that database transactions are reliable", "marks": 3},
+        {"answer": "ACID is a property of database", "marks": 1},
+        {"answer": "ACID means something in database", "marks": 0}
+      ]
+    },
+    {
+      "id": 6,
+      "question": "What is the difference between INNER JOIN and LEFT JOIN?",
+      "ideal_answer": "INNER JOIN returns only the rows where there is a match in both tables. LEFT JOIN returns all rows from the left table and the matched rows from the right table. If no match, NULL is returned for right table columns.",
+      "sample_answers": [
+        {"answer": "INNER JOIN returns rows with matching values in both tables. LEFT JOIN returns all rows from left table and matched rows from right, with NULL for no match.", "marks": 5},
+        {"answer": "INNER JOIN returns only matched rows. LEFT JOIN returns all left table rows with NULLs for unmatched.", "marks": 4},
+        {"answer": "Inner join matches rows from both tables, left join keeps all rows from left table", "marks": 3},
+        {"answer": "Inner join and left join are types of joins in SQL", "marks": 1},
+        {"answer": "I don't know the difference", "marks": 0}
+      ]
+    },
+    {
+      "id": 7,
+      "question": "What is indexing in DBMS?",
+      "ideal_answer": "Indexing is a data structure technique used to quickly locate and access data in a database table. It improves the speed of data retrieval operations but may slow down insert and update operations. Common types are B-tree and hash indexes.",
+      "sample_answers": [
+        {"answer": "Indexing creates a data structure to quickly retrieve data from database. It speeds up read operations but can slow writes. B-tree and hash are common index types.", "marks": 5},
+        {"answer": "Indexing improves query performance by creating a lookup structure for fast data retrieval.", "marks": 4},
+        {"answer": "Indexing is used to make database queries faster", "marks": 3},
+        {"answer": "Indexing means adding index to database", "marks": 1},
+        {"answer": "Index is something in database", "marks": 0}
+      ]
+    },
+    {
+      "id": 8,
+      "question": "What is a transaction in DBMS?",
+      "ideal_answer": "A transaction is a sequence of one or more database operations executed as a single logical unit of work. It either completes entirely or not at all. Transactions must satisfy ACID properties to ensure data reliability and consistency.",
+      "sample_answers": [
+        {"answer": "A transaction is a set of database operations that execute as one unit. It must follow ACID properties. It either completes fully or is rolled back.", "marks": 5},
+        {"answer": "Transaction is a unit of work in database that follows ACID properties.", "marks": 4},
+        {"answer": "Transaction is a set of operations that execute together in database", "marks": 3},
+        {"answer": "Transaction means doing something in database", "marks": 1},
+        {"answer": "I don't know about transaction", "marks": 0}
+      ]
+    },
+    {
+      "id": 9,
+      "question": "What is the difference between SQL and NoSQL?",
+      "ideal_answer": "SQL databases are relational, use structured tables and fixed schema, and support ACID transactions. NoSQL databases are non-relational, use flexible schema like documents or key-value pairs, and are better for large scale distributed systems.",
+      "sample_answers": [
+        {"answer": "SQL is relational with fixed schema and ACID support. NoSQL is non-relational with flexible schema like JSON documents or key-value, better for scalability.", "marks": 5},
+        {"answer": "SQL uses tables with fixed schema. NoSQL uses flexible formats like documents. NoSQL scales better.", "marks": 4},
+        {"answer": "SQL is structured with tables, NoSQL is unstructured and more flexible", "marks": 3},
+        {"answer": "SQL uses tables, NoSQL does not", "marks": 1},
+        {"answer": "SQL and NoSQL are database types", "marks": 0}
+      ]
+    },
+    {
+      "id": 10,
+      "question": "What is a view in DBMS?",
+      "ideal_answer": "A view is a virtual table based on the result of a SQL query. It does not store data physically but provides a way to look at data from one or more tables. Views are used for security, simplicity, and data abstraction.",
+      "sample_answers": [
+        {"answer": "A view is a virtual table created from a SQL query. It doesn't store data physically. It provides security and data abstraction by showing only needed columns.", "marks": 5},
+        {"answer": "View is a virtual table based on SQL query result. Used for security and simplicity.", "marks": 4},
+        {"answer": "View is like a table but virtual, created from a query", "marks": 3},
+        {"answer": "View is a virtual table in database", "marks": 1},
+        {"answer": "View shows data in database", "marks": 0}
+      ]
+    },
+    {
+      "id": 11,
+      "question": "What is deadlock in DBMS?",
+      "ideal_answer": "A deadlock is a situation where two or more transactions are waiting for each other to release locks, causing all of them to be stuck indefinitely. It can be prevented using techniques like lock ordering, timeouts, or deadlock detection algorithms.",
+      "sample_answers": [
+        {"answer": "Deadlock occurs when two transactions wait for each other's locks and neither can proceed. Prevention uses lock ordering, timeouts, and detection algorithms.", "marks": 5},
+        {"answer": "Deadlock is when transactions block each other waiting for locks. Can be prevented with timeouts.", "marks": 4},
+        {"answer": "Deadlock is when two transactions are waiting for each other", "marks": 3},
+        {"answer": "Deadlock is a problem in databases", "marks": 1},
+        {"answer": "I don't know deadlock", "marks": 0}
+      ]
+    },
+    {
+      "id": 12,
+      "question": "What is an ER diagram?",
+      "ideal_answer": "An Entity-Relationship diagram is a visual representation of a database schema. It shows entities, their attributes, and relationships between them. Key components are entities, attributes, and relationships with cardinality like one-to-one, one-to-many, and many-to-many.",
+      "sample_answers": [
+        {"answer": "ER diagram is a visual representation of database showing entities, attributes, and their relationships. It shows cardinality like one-to-many and many-to-many.", "marks": 5},
+        {"answer": "ER diagram shows entities and relationships between them with attributes.", "marks": 4},
+        {"answer": "ER diagram is a diagram showing entities and their relationships", "marks": 3},
+        {"answer": "ER diagram is a database diagram", "marks": 1},
+        {"answer": "ER diagram is a type of diagram", "marks": 0}
+      ]
+    },
+    {
+      "id": 13,
+      "question": "What is referential integrity?",
+      "ideal_answer": "Referential integrity is a database constraint that ensures relationships between tables remain consistent. It means that a foreign key value must match an existing primary key value in the referenced table or be NULL. It prevents orphan records.",
+      "sample_answers": [
+        {"answer": "Referential integrity ensures foreign key values must match existing primary key values in referenced table. It prevents orphan records and keeps relationships consistent.", "marks": 5},
+        {"answer": "Referential integrity means foreign keys must point to valid primary keys in other tables.", "marks": 4},
+        {"answer": "Referential integrity maintains consistency between related tables", "marks": 3},
+        {"answer": "Referential integrity is about table relationships", "marks": 1},
+        {"answer": "I don't know", "marks": 0}
+      ]
+    },
+    {
+      "id": 14,
+      "question": "What is the difference between DELETE and TRUNCATE?",
+      "ideal_answer": "DELETE removes specific rows based on a WHERE condition and can be rolled back. TRUNCATE removes all rows from a table without logging individual row deletions, is faster, and cannot be rolled back in most databases.",
+      "sample_answers": [
+        {"answer": "DELETE removes rows based on WHERE condition and is rollable. TRUNCATE removes all rows, is faster, cannot be rolled back, and doesn't log individual deletions.", "marks": 5},
+        {"answer": "DELETE can remove specific rows and is reversible. TRUNCATE removes all rows and is faster but not reversible.", "marks": 4},
+        {"answer": "DELETE removes specific rows, TRUNCATE removes all rows from table", "marks": 3},
+        {"answer": "DELETE and TRUNCATE both remove data from tables", "marks": 1},
+        {"answer": "Both delete data", "marks": 0}
+      ]
+    },
+    {
+      "id": 15,
+      "question": "What is concurrency control in DBMS?",
+      "ideal_answer": "Concurrency control ensures that database transactions are executed simultaneously without conflicts. It maintains ACID properties when multiple transactions run at the same time. Common techniques include locking, timestamp ordering, and optimistic concurrency control.",
+      "sample_answers": [
+        {"answer": "Concurrency control manages simultaneous transaction execution without conflicts. It maintains ACID properties. Techniques include locking, timestamp ordering, and optimistic control.", "marks": 5},
+        {"answer": "Concurrency control ensures multiple transactions run together without data inconsistency.", "marks": 4},
+        {"answer": "Concurrency control handles multiple transactions running at the same time", "marks": 3},
+        {"answer": "Concurrency control is about controlling transactions", "marks": 1},
+        {"answer": "I don't know about concurrency", "marks": 0}
+      ]
+    }
+  ]
+}

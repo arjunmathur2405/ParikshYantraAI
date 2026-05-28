@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduCheck AI — Sign Up</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <h1>🎓 EduCheck AI</h1>
+        <p>Create your account</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input id="name" type="text" class="form-input" placeholder="Arjun Sharma" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input id="email" type="email" class="form-input" placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input id="password" type="password" class="form-input" placeholder="Min 6 characters" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Confirm Password</label>
+        <input id="confirm" type="password" class="form-input" placeholder="Repeat password" />
+      </div>
+
+      <button id="signup-btn" class="btn btn-primary btn-full mt-2">Create Account</button>
+
+      <p class="auth-footer mt-2">
+        Already have an account? <a href="/index.html">Login</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="/js/utils.js"></script>
+  <script>
+    redirectIfLoggedIn();
+
+    document.getElementById('signup-btn').addEventListener('click', async () => {
+      const name     = document.getElementById('name').value.trim();
+      const email    = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirm  = document.getElementById('confirm').value;
+
+      if (!name || !email || !password) return showToast('Fill all fields', 'error');
+      if (password.length < 6)          return showToast('Password min 6 characters', 'error');
+      if (password !== confirm)          return showToast('Passwords do not match', 'error');
+
+      const btn = document.getElementById('signup-btn');
+      btn.textContent = 'Creating…';
+      btn.disabled    = true;
+
+      try {
+        const data = await apiFetch('/auth/signup', {
+          method: 'POST',
+          body: JSON.stringify({ name, email, password })
+        });
+        setAuth(data.token, data.user);
+        window.location.href = '/dashboard.html';
+      } catch (e) {
+        showToast(e.message, 'error');
+        btn.textContent = 'Create Account';
+        btn.disabled    = false;
+      }
+    });
+  </script>
+</body>
+</html>

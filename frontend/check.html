@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduCheck AI — Check Answer Sheet</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a class="nav-logo" href="/dashboard.html"><span>🎓</span> EduCheck AI</a>
+    <div class="nav-spacer"></div>
+    <a href="/dashboard.html" class="nav-btn">← Dashboard</a>
+    <button class="nav-btn" onclick="logout()">Logout</button>
+  </nav>
+
+  <div class="container" style="max-width:600px;">
+    <h2 class="page-title">Check Answer Sheet</h2>
+
+    <!-- Form -->
+    <div id="form-section">
+      <div class="card">
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <select id="subject" class="form-input">
+            <option value="">— Select Subject —</option>
+            <option value="dbms">DBMS</option>
+            <option value="english">English</option>
+          </select>
+        </div>
+
+        <!-- Answer sheet upload -->
+        <div class="form-group">
+          <label class="form-label">Answer Sheet (Image)</label>
+          <div class="upload-zone" id="ans-zone">
+            <input type="file" id="ans-file" accept="image/*" />
+            <div class="upload-icon">🖼️</div>
+            <p><strong>Click or drag</strong> to upload answer sheet</p>
+            <p style="font-size:.8rem;">JPG, PNG supported</p>
+            <div class="upload-preview hidden" id="ans-preview">
+              <img id="ans-img" src="" />
+            </div>
+          </div>
+        </div>
+
+        <!-- OR text fallback -->
+        <div class="form-group">
+          <label class="form-label">
+            Or type the answer directly
+            <span style="font-size:.8rem; color:var(--muted);">(for demo / testing)</span>
+          </label>
+          <textarea id="answer-text" class="form-input" rows="4"
+            placeholder="Type student's answer here…"></textarea>
+        </div>
+
+        <!-- Question paper (optional) -->
+        <div class="form-group">
+          <label class="form-label">Question Paper <span style="color:var(--muted);">(optional)</span></label>
+          <div class="upload-zone" id="qp-zone" style="padding:1.2rem;">
+            <input type="file" id="qp-file" accept="image/*" />
+            <p><strong>Click</strong> to upload question paper</p>
+          </div>
+        </div>
+
+        <button id="submit-btn" class="btn btn-primary btn-full">
+          🔍 Analyse Answer Sheet
+        </button>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div id="loading-section" class="card text-center hidden">
+      <div class="spinner"></div>
+      <p id="loading-msg" style="color:var(--muted); margin-top:.5rem;">Extracting text from image…</p>
+    </div>
+  </div>
+
+  <script src="/js/utils.js"></script>
+  <script>
+    requireAuth();
+
+    // Image preview helper
+    function setupPreview(inputId, imgId, previewId) {
+      document.getElementById(inputId).addEventListener('change', function () {
+        const file = this.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = e => {
+          document.getElementById(imgId).src = e.target.result;
+          document.getElementById(previewId).classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    setupPreview('ans-file', 'ans-img', 'ans-preview');
+
+    // Drag over
+    ['ans-zone','qp-zone'].forEach(id => {
+      const zone = document.getElementById(id);
+      zone.addEventListener('dragover',  e => { e.preventDefault(); zone.classList.add('drag'); });
+      zone.addEventListener('dragleave', () => zone.classList.remove('drag'));
+      zone.addEventListener('drop', e => {
+        e.preventDefault(); zone.classList.remove('drag');
+        const input = zone.querySelector('input[type=file]');
+        if (e.dataTransfer.files[0]) {
+          input.files = e.dataTransfer.files;
+          input.dispatchEvent(new Event('change'));
+        }
+      });
+    });
+
+    // Loading messages cycle
+    const msgs = [
+      'Extracting text from image…',
+      'Running NLP analysis…',
+      'Comparing with ideal answer…',
+      'Calculating scores…',
+      'Generating feedback…'
+    ];
+    let msgIdx = 0;
+    function cycleMsg() {
+      document.getElementById('loading-msg').textContent = msgs[msgIdx % msgs.length];
+      msgIdx++;
+    }
+
+    document.getElementById('submit-btn').addEventListener('click', async () => {
+      const subject    = document.getElementById('subject').value;
+      const ansFile    = document.getElementById('ans-file').files[0];
+      const ansText    = document.getElementById('answer-text').value.trim();
+      const qpFile     = document.getElementById('qp-file').files[0];
+
+      if (!subject)            return showToast('Select a subject', 'error');
+      if (!ansFile && !ansText) return showToast('Upload image or type an answer', 'error');
+
+      // Show loading
+      document.getElementById('form-section').classList.add('hidden');
+      document.getElementById('loading-section').classList.remove('hidden');
+      const timer = setInterval(cycleMsg, 1200);
+
+      const form = new FormData();
+      form.append('subject', subject);
+      if (ansFile)  form.append('answer_sheet', ansFile);
+      if (ansText)  form.append('answer_text',  ansText);
+      if (qpFile)   form.append('question_paper', qpFile);
+
+      try {
+        const data = await apiFetch('/check/submit', { method: 'POST', body: form });
+        clearInterval(timer);
+        window.location.href = `/result.html?id=${data.submission_id}`;
+      } catch (e) {
+        clearInterval(timer);
+        document.getElementById('loading-section').classList.add('hidden');
+        document.getElementById('form-section').classList.remove('hidden');
+        showToast(e.message, 'error');
+      }
+    });
+  </script>
+</body>
+</html>

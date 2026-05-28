@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduCheck AI — Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a class="nav-logo" href="/dashboard.html"><span>🎓</span> EduCheck AI</a>
+    <div class="nav-spacer"></div>
+    <a href="/history.html" class="nav-btn">History</a>
+    <a href="/profile.html" id="nav-avatar" class="nav-avatar">U</a>
+    <button class="nav-btn" onclick="logout()">Logout</button>
+  </nav>
+
+  <div class="container">
+    <!-- Welcome -->
+    <div class="card" style="background: linear-gradient(135deg,#6C63FF,#8B5CF6); color:#fff; padding:2rem;">
+      <div style="font-size:1.6rem; font-weight:600;">Welcome back, <span id="user-name">—</span> 👋</div>
+      <div style="opacity:.85; margin-top:.4rem; font-size:.95rem;">Upload your answer sheet and get instant AI feedback.</div>
+      <a href="/check.html" class="btn mt-3" style="background:#fff; color:var(--primary); font-weight:600;">
+        + Check Answer Sheet
+      </a>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num" id="stat-total">—</div>
+        <div class="stat-lbl">Total Submissions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-avg">—</div>
+        <div class="stat-lbl">Avg Score</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-grade">—</div>
+        <div class="stat-lbl">Best Grade</div>
+      </div>
+    </div>
+
+    <!-- Recent submissions -->
+    <div class="card mt-2">
+      <div class="flex-between" style="margin-bottom:1rem;">
+        <span class="card-title" style="margin:0;">Recent Submissions</span>
+        <a href="/history.html" style="font-size:.85rem; color:var(--primary); text-decoration:none;">View all →</a>
+      </div>
+      <div id="recent-body">
+        <div class="spinner"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/utils.js"></script>
+  <script>
+    requireAuth();
+    initNavbar();
+    document.getElementById('user-name').textContent = getUser().name || '';
+
+    async function loadDashboard() {
+      try {
+        const subs = await apiFetch('/history/all');
+
+        // Stats
+        document.getElementById('stat-total').textContent = subs.length;
+
+        const withResult = subs.filter(s => s.result);
+        if (withResult.length) {
+          const avg = withResult.reduce((a, s) => a + (s.result.final_score || 0), 0) / withResult.length;
+          document.getElementById('stat-avg').textContent = Math.round(avg * 100) + '%';
+          const grades = withResult.map(s => s.result.grade);
+          const best   = ['A','B','C','D'].find(g => grades.includes(g)) || '—';
+          document.getElementById('stat-grade').innerHTML = `<span class="grade grade-${best}">${best}</span>`;
+        } else {
+          document.getElementById('stat-avg').textContent  = '—';
+          document.getElementById('stat-grade').textContent = '—';
+        }
+
+        // Recent 5
+        const tbody = document.getElementById('recent-body');
+        if (!subs.length) {
+          tbody.innerHTML = '<p class="text-muted text-center" style="padding:1.5rem 0;">No submissions yet. <a href="/check.html">Check your first answer sheet →</a></p>';
+          return;
+        }
+
+        const rows = subs.slice(0, 5).map(s => {
+          const r     = s.result;
+          const grade = r ? `<span class="grade grade-${r.grade}">${r.grade}</span>` : '—';
+          const score = r ? `${r.marks_obtained}/${r.max_marks}` : '—';
+          return `
+            <tr>
+              <td style="text-transform:capitalize;">${s.subject}</td>
+              <td>${fmtDate(s.submitted_at)}</td>
+              <td>${score}</td>
+              <td>${grade}</td>
+              <td><a href="/result.html?id=${s.id}" style="color:var(--primary); font-size:.85rem;">View →</a></td>
+            </tr>`;
+        }).join('');
+
+        tbody.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Subject</th><th>Date</th><th>Score</th><th>Grade</th><th></th></tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>`;
+      } catch (e) {
+        document.getElementById('recent-body').innerHTML = `<p class="text-muted">Failed to load: ${e.message}</p>`;
+      }
+    }
+
+    loadDashboard();
+  </script>
+</body>
+</html>

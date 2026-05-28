@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduCheck AI — Result</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    .score-circle-wrap { text-align:center; padding:1.5rem 0; }
+    .score-circle-wrap canvas { max-width:200px; }
+    .score-number { font-size:2.2rem; font-weight:700; margin-top:.5rem; }
+    .score-label  { color:var(--muted); font-size:.9rem; }
+    .bar-row { display:flex; align-items:center; gap:.75rem; margin-bottom:.6rem; font-size:.88rem; }
+    .bar-lbl { width:110px; flex-shrink:0; color:var(--muted); }
+    .bar-track { flex:1; background:var(--bg); border-radius:99px; height:10px; overflow:hidden; }
+    .bar-fill  { height:100%; border-radius:99px; background:var(--primary); transition:width .6s; }
+    .bar-val   { width:36px; text-align:right; font-weight:500; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a class="nav-logo" href="/dashboard.html"><span>🎓</span> EduCheck AI</a>
+    <div class="nav-spacer"></div>
+    <a href="/check.html" class="nav-btn">+ New Check</a>
+    <a href="/history.html" class="nav-btn">History</a>
+    <button class="nav-btn" onclick="logout()">Logout</button>
+  </nav>
+
+  <div class="container" style="max-width:700px;" id="result-wrap">
+    <div class="spinner" style="margin-top:3rem;"></div>
+  </div>
+
+  <script src="/js/utils.js"></script>
+  <script>
+    requireAuth();
+
+    const subId = new URLSearchParams(location.search).get('id');
+    if (!subId) window.location.href = '/dashboard.html';
+
+    async function loadResult() {
+      try {
+        const sub = await apiFetch(`/check/result/${subId}`);
+        const r   = sub.result;
+        if (!r) { document.getElementById('result-wrap').innerHTML = '<p class="text-muted text-center" style="margin-top:3rem;">Result not ready yet.</p>'; return; }
+
+        const pct   = Math.round(r.final_score * 100);
+        const color = r.grade === 'A' ? '#22C55E' : r.grade === 'B' ? '#6C63FF' : r.grade === 'C' ? '#F59E0B' : '#EF4444';
+
+        document.getElementById('result-wrap').innerHTML = `
+          <h2 class="page-title">Result — <span style="text-transform:capitalize;">${sub.subject}</span></h2>
+
+          <!-- Score + Grade -->
+          <div class="card">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; align-items:center;">
+              <div class="score-circle-wrap">
+                <canvas id="donut"></canvas>
+                <div class="score-number">${r.marks_obtained}<span style="font-size:1rem; color:var(--muted);">/${r.max_marks}</span></div>
+                <div class="score-label">Marks Obtained</div>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-size:.9rem; color:var(--muted); margin-bottom:.5rem;">Grade</div>
+                <div style="font-size:4rem; font-weight:700; color:${color};">${r.grade}</div>
+                <div style="font-size:.9rem; color:var(--muted);">${pct}% score</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Score breakdown -->
+          <div class="card">
+            <div class="card-title">Score Breakdown</div>
+            <div class="bar-row">
+              <span class="bar-lbl">TF-IDF Score</span>
+              <div class="bar-track"><div class="bar-fill" style="width:${r.tfidf_score*100}%; background:#6C63FF;"></div></div>
+              <span class="bar-val">${Math.round(r.tfidf_score*100)}%</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-lbl">Semantic Score</span>
+              <div class="bar-track"><div class="bar-fill" style="width:${r.sbert_score*100}%; background:#8B5CF6;"></div></div>
+              <span class="bar-val">${Math.round(r.sbert_score*100)}%</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-lbl">ML Score</span>
+              <div class="bar-track"><div class="bar-fill" style="width:${r.ml_score*100}%; background:#22C55E;"></div></div>
+              <span class="bar-val">${Math.round(r.ml_score*100)}%</span>
+            </div>
+            <div class="bar-row" style="margin-top:.5rem; font-weight:600;">
+              <span class="bar-lbl" style="color:var(--text);">Final Score</span>
+              <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${color};"></div></div>
+              <span class="bar-val">${pct}%</span>
+            </div>
+          </div>
+
+          <!-- Feedback -->
+          <div class="card">
+            <div class="card-title">AI Feedback</div>
+            <p style="line-height:1.7;">${r.feedback}</p>
+
+            ${r.missing_keywords.length ? `
+              <div style="margin-top:1rem;">
+                <div style="font-size:.85rem; font-weight:500; color:var(--muted); margin-bottom:.4rem;">Missing Concepts</div>
+                <div class="tag-list">
+                  ${r.missing_keywords.map(k => `<span class="tag tag-red">${k}</span>`).join('')}
+                </div>
+              </div>` : `<p class="mt-2" style="color:var(--success); font-size:.9rem;">✅ All key concepts covered!</p>`}
+          </div>
+
+          <!-- Extracted text -->
+          <div class="card">
+            <div class="flex-between" style="cursor:pointer;" onclick="document.getElementById('ext-text').classList.toggle('hidden')">
+              <span class="card-title" style="margin:0;">Extracted Answer Text</span>
+              <span style="color:var(--muted); font-size:.85rem;">toggle ▾</span>
+            </div>
+            <div id="ext-text" class="hidden mt-1" style="font-size:.9rem; color:var(--muted); line-height:1.7; background:var(--bg); padding:1rem; border-radius:10px; margin-top:.75rem;">
+              ${r.extracted_text || '—'}
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex" style="justify-content:center; gap:1rem; margin-top:.5rem; margin-bottom:2rem;">
+            <a href="/check.html" class="btn btn-primary">+ Check Another</a>
+            <a href="/history.html" class="btn btn-outline">View History</a>
+          </div>
+        `;
+
+        // Donut chart
+        new Chart(document.getElementById('donut'), {
+          type: 'doughnut',
+          data: {
+            datasets: [{
+              data: [pct, 100 - pct],
+              backgroundColor: [color, '#F1F5F9'],
+              borderWidth: 0
+            }]
+          },
+          options: {
+            cutout: '72%',
+            plugins: { legend: { display: false }, tooltip: { enabled: false } }
+          }
+        });
+
+      } catch (e) {
+        document.getElementById('result-wrap').innerHTML = `<p class="text-muted text-center" style="margin-top:3rem;">${e.message}</p>`;
+      }
+    }
+
+    loadResult();
+  </script>
+</body>
+</html>
